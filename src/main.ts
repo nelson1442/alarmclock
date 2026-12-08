@@ -18,11 +18,7 @@ async function main(): Promise<void> {
 
     manager.add(alarm);
 
-    const selectedAlarm = manager.get("alarm1");
-
-    if (selectedAlarm) {
-        await runner.run(selectedAlarm);
-    }
+    await runner.run(alarm);
 }
 
 main().catch(console.error);

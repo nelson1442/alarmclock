@@ -1,3 +1,3 @@
 export interface AlarmAction {
-    execute(): Promise<void>;
+    execute(): void | Promise<void>;
 }
