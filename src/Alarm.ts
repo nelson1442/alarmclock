@@ -9,7 +9,7 @@ export class Alarm {
     constructor(
         public readonly id: string,
         hour: number,
-        minute: number
+        minute: number,
     ) {
         this.validateTime(hour, minute);
         this.hour = hour;
@@ -57,8 +57,7 @@ export class Alarm {
     }
 
     public removeAction(index: number): void {
-        if (!Number.isInteger(index) ||
-            index < 0 || index >= this.actions.length) {
+        if (!Number.isInteger(index) || index < 0 || index >= this.actions.length) {
             throw new Error("Invalid action index");
         }
 

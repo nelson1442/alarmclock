@@ -1,11 +1,9 @@
 import type { AlarmAction } from "./AlarmAction";
 
 export class WakeAction implements AlarmAction {
-    constructor(
-        private readonly sound: string,
-    ) {}
+    constructor(private readonly sound: string) {}
 
-    public async execute(): Promise<void> {
+    public execute(): void {
         console.log(`Playing alarm: ${this.sound}`);
     }
 }
