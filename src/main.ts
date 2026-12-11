@@ -5,8 +5,8 @@ import { WakeAction } from "./WakeAction";
 import { WeatherAction } from "./WeatherAction";
 
 async function main(): Promise<void> {
-    const manager = new AlarmManager();
     const runner = new AlarmRunner();
+    const manager = new AlarmManager(runner);
 
     const alarm = new Alarm("alarm1", 7, 30);
 
@@ -17,8 +17,7 @@ async function main(): Promise<void> {
     alarm.addAction(weather);
 
     manager.add(alarm);
-
-    await runner.run(alarm);
+    manager.start();
 }
 
 main().catch(console.error);

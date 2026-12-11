@@ -1,7 +1,11 @@
 import type { Alarm } from "./Alarm";
+import type { AlarmRunner } from "./AlarmRunner";
 
 export class AlarmManager {
     private readonly alarms = new Map<string, Alarm>();
+    private timer: ReturnType<typeof setInterval> | undefined;
+
+    constructor(private readonly runner: AlarmRunner) {}
 
     public add(alarm: Alarm): void {
         if (this.alarms.has(alarm.id)) {
@@ -21,5 +25,41 @@ export class AlarmManager {
 
     public getAll(): Alarm[] {
         return [...this.alarms.values()];
+    }
+
+    private checkAlarms(): void {
+        const now = new Date();
+
+        for (const alarm of this.alarms.values()) {
+            const isDue = alarm.getHour() === now.getHours() && alarm.getMinute() === now.getMinutes();
+        
+            if (!isDue) {
+                alarm.resetRunStatus();
+                continue;
+            }
+
+            if (!alarm.isEnabled()) continue;
+            if (alarm.hasAlreadyRun()) continue;
+            
+            alarm.markAsRun();
+            this.runner.run(alarm)
+        }
+    }
+
+    public start(): void {
+        if (this.timer !== undefined) {
+            return;
+        }
+
+        this.timer = setInterval(() => {
+            this.checkAlarms();
+        }, 1000)
+
+        this.checkAlarms();
+    }
+
+    public stop(): void {
+        clearInterval(this.timer);
+        this.timer = undefined;
     }
 }
