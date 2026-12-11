@@ -1,13 +1,16 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { Alarm } from "../src/Alarm";
 import { AlarmManager } from "../src/AlarmManager";
+import { AlarmRunner } from "../src/AlarmRunner";
 
 describe("AlarmManager", () => {
     let manager: AlarmManager;
     let alarm: Alarm;
+    let runner: AlarmRunner
 
     beforeEach(() => {
-        manager = new AlarmManager();
+        runner = new AlarmRunner()
+        manager = new AlarmManager(runner);
         alarm = new Alarm("1", 7, 30);
     });
 

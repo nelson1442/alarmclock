@@ -5,6 +5,7 @@ export class Alarm {
     private minute: number;
     private enabled: boolean = true;
     private readonly actions: AlarmAction[] = [];
+    private hasRun: boolean = false;
 
     constructor(
         public readonly id: string,
@@ -66,5 +67,17 @@ export class Alarm {
 
     public getActions(): readonly AlarmAction[] {
         return [...this.actions];
+    }
+
+    public hasAlreadyRun(): boolean {
+        return this.hasRun;
+    }
+
+    public markAsRun(): void {
+        this.hasRun = true;
+    }
+
+    public resetRunStatus(): void {
+        this.hasRun = false;
     }
 }
