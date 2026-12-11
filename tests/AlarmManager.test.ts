@@ -6,10 +6,10 @@ import { AlarmRunner } from "../src/AlarmRunner";
 describe("AlarmManager", () => {
     let manager: AlarmManager;
     let alarm: Alarm;
-    let runner: AlarmRunner
+    let runner: AlarmRunner;
 
     beforeEach(() => {
-        runner = new AlarmRunner()
+        runner = new AlarmRunner();
         manager = new AlarmManager(runner);
         alarm = new Alarm("1", 7, 30);
     });
